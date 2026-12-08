@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<!-- ======================================================================
+     SITE DE LA COOP L'ALTERNATIVE
+     ======================================================================
+
+     OÙ MODIFIER QUOI ?
+       Les nouvelles ............. contenu/actualites.js
+       Le bandeau d'avis ......... contenu/avis-important.js
+       Les photos et le logo ..... dossier images/
+       Tous les autres textes .... ce fichier (index.html)
+
+     COMMENT MODIFIER UN TEXTE DANS CE FICHIER
+       - Cherchez le texte avec Ctrl + F.
+       - Changez seulement ce qui est ENTRE les balises, jamais les
+         balises elles-mêmes (ce qui est entre < et >).
+             <p lang="fr">Changez seulement ceci</p>
+       - Chaque texte existe en deux versions, l'une sous l'autre :
+             lang="fr"  = français        lang="en"  = anglais
+         Pensez à modifier les deux.
+
+     Les messages comme celui-ci ne s'affichent pas sur le site.
+     ====================================================================== -->
+<html lang="fr" data-langue="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coop L'Alternative</title>
+  <meta name="claude:search" content="Prototype du site d'une coopérative d'habitation de Gatineau, réservé aux membres : fil des actualités, sections des comités, recherche par mots-clés, bouton français / anglais et chat de démonstration. Grandes photos, barre du haut foncée, couleurs bleu, ambre et vert sapin. Housing co-op members' website prototype with news feed and committee pages.">
+  <!-- Demande aux moteurs de recherche (Google, Bing) de ne pas afficher le site.
+       Attention : cela ne remplace PAS un mot de passe. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2B2B2B">
+  <link rel="icon" href="images/logo.png">
+
+  <!-- Polices Google Fonts (une copie est aussi gardée dans fonts/, pour le mode hors ligne) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..700&family=Nunito:wght@700..900&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/photos.js"></script>
+</head>
+
+<body id="haut">
+
+<a class="aller-au-contenu" href="#actualites">
+  <span lang="fr">Aller aux actualités</span>
+  <span lang="en">Skip to news</span>
+</a>
+
+
+<!-- ======================================================================
+     EN-TÊTE : logo, menu, recherche, langue
+     ====================================================================== -->
+<header class="entete">
+
+  <!-- LOGO — Remplacer par images/logo.png -->
+  <a class="logo" href="#haut" data-fr-aria-label="Coop L'Alternative, retour en haut" data-en-aria-label="Coop L'Alternative, back to top">
+    <img src="images/logo.png" alt="Coop L'Alternative">
+  </a>
+
+  <nav class="menu" id="menu" data-fr-aria-label="Menu principal" data-en-aria-label="Main menu">
+    <a href="#actualites"><span lang="fr">Actualités</span><span lang="en">News</span></a>
+    <a href="#administration"><span lang="fr">Administration</span><span lang="en">Administration</span></a>
+    <a href="#entretien"><span lang="fr">Entretien</span><span lang="en">Maintenance</span></a>
+    <a href="#participation"><span lang="fr">Participation</span><span lang="en">Participation</span></a>
+    <a href="#loisirs"><span lang="fr">Loisirs</span><span lang="en">Recreation</span></a>
+    <a href="#vert"><span lang="fr">Vert</span><span lang="en">Green</span></a>
+    <a href="#enfants"><span lang="fr">Enfants</span><span lang="en">Children</span></a>
+    <a href="#apropos"><span lang="fr">À propos de nous</span><span lang="en">About us</span></a>
+    <a href="#contact"><span lang="fr">Contact</span><span lang="en">Contact</span></a>
+  </nav>
+
+  <div class="outils">
+    <button class="bouton-icone" id="ouvrir-recherche" type="button" data-fr-aria-label="Rechercher" data-en-aria-label="Search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </button>
+    <button class="bouton-langue" id="changer-langue" type="button" data-fr-aria-label="Français / English : passer à l'anglais" data-en-aria-label="Français / English: switch to French">
+      <span class="choix choix-fr">FR<i>ANÇAIS</i></span><span class="barre">/</span><span class="choix choix-en">EN<i>GLISH</i></span>
+    </button>
+    <button class="bouton-icone bouton-menu" id="ouvrir-menu" type="button" aria-expanded="false" aria-controls="menu" data-fr-aria-label="Menu" data-en-aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="t1" d="M3 6h18"/><path class="t2" d="M3 12h18"/><path class="t3" d="M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<main>
+
+<!-- ======================================================================
+     ACCUEIL
+     ====================================================================== -->
+<section class="accueil" id="accueil">
+
+  <!-- PHOTO D'ACCUEIL — Remplacer par images/accueil.jpg -->
+  <figure class="photo photo-accueil">
+    <img src="images/accueil.jpg" data-attente="images/placeholders/accueil.svg"
+         data-fr-alt="La Coop L'Alternative" data-en-alt="Coop L'Alternative" alt="La Coop L'Alternative">
+  </figure>
+
+  <!-- BANDEAU « AVIS IMPORTANT » — il se modifie dans contenu/avis-important.js -->
+  <aside class="bandeau" id="avis-important" hidden>
+    <div class="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20.5h20Z"/><path d="M12 10v5M12 17.6v.2"/></svg>
+      <strong><span lang="fr">Avis important</span><span lang="en">Important notice</span></strong>
+      <div class="bandeau-texte" id="avis-important-texte"></div>
+      <a href="#actualites"><span lang="fr">Voir les actualités</span><span lang="en">See the news</span></a>
+    </div>
+  </aside>
+
+  <!-- TEXTE DE BIENVENUE -->
+  <div class="page bienvenue">
+
+    <!-- Français -->
+    <div class="bienvenue-grille" lang="fr">
+      <div class="bienvenue-titre fade-in">
+        <h1>Bienvenue chez nous !</h1>
+        <p class="accroche">Plus qu'un lieu où l'on habite, une communauté que nous faisons vivre ensemble.</p>
+      </div>
+      <div class="bienvenue-texte fade-in">
+        <p>Bienvenue sur le site de notre coopérative ! Cet espace est le vôtre, tout comme cette communauté que nous construisons et faisons grandir ensemble. Il a été pensé pour nous rapprocher, faciliter les échanges et garder chacun au cœur de la vie collective.</p>
+        <p>Vous y retrouverez les nouvelles de nos immeubles, les avis importants, les activités à venir et les initiatives qui font vivre notre coopérative : assemblées, comités, jardins collectifs, poulailler et bien plus encore.</p>
+        <p>Derrière nos 30 logements répartis dans cinq immeubles, il y a surtout des personnes, des idées, des rencontres et une volonté commune de faire de notre milieu de vie un endroit où il fait bon vivre.</p>
+        <p>Parce qu'une coopérative, ce n'est pas seulement un endroit où l'on habite, c'est un endroit auquel on appartient.</p>
+        <p class="mot-de-la-fin">Bienvenue chez nous, et surtout, bienvenue chez vous !</p>
+      </div>
+    </div>
+
+    <!-- Anglais -->
+    <div class="bienvenue-grille" lang="en">
+      <div class="bienvenue-titre fade-in">
+        <h1>Welcome to our home!</h1>
+        <p class="accroche">More than a place to live, a community we bring to life together.</p>
+      </div>
+      <div class="bienvenue-texte fade-in">
+        <p>Welcome to our co-op's website! This space is yours, just like the community we are building and growing together. It was designed to bring us closer, make it easier to connect and keep everyone at the heart of community life.</p>
+        <p>Here you will find news from our buildings, important notices, upcoming activities and the initiatives that bring our co-op to life: meetings, committees, community gardens, the chicken coop and much more.</p>
+        <p>Behind our 30 homes in five buildings, there are above all people, ideas, encounters and a shared desire to make our community a great place to live.</p>
+        <p>Because a co-op isn't just a place where you live, it's a place where you belong.</p>
+        <p class="mot-de-la-fin">Welcome to our home and, above all, welcome to yours!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================================
+     1. ACTUALITÉS
+     Les nouvelles s'écrivent dans contenu/actualites.js, PAS ici.
+     ====================================================================== -->
+<section class="actualites" id="actualites" data-recherche>
+  <div class="page">
+    <div class="actualites-tete a-reveler">
+      <h2><span lang="fr">Actualités</span><span lang="en">News</span></h2>
+      <p lang="fr">Toutes les nouvelles de la coop et de ses comités, de la plus récente à la plus ancienne.</p>
+      <p lang="en">All the news from the co-op and its committees, newest first.</p>
+    </div>
+    <div class="filtres a-reveler" id="filtres" role="group" data-fr-aria-label="Filtrer les nouvelles" data-en-aria-label="Filter the news"></div>
+    <div class="fil" id="fil-nouvelles"></div>
+    <button class="bouton" id="voir-plus" type="button" hidden>
+      <span lang="fr">Voir les nouvelles plus anciennes</span><span lang="en">Show older news</span>
+    </button>
+  </div>
+</section>
+
+
+<!-- ======================================================================
+     2. ADMINISTRATION
+     ====================================================================== -->
+<section class="comite teinte-bleu" id="administration" data-recherche>
+
+  <!-- PHOTO — Remplacer par images/administration.jpg -->
+  <figure class="photo">
+    <img src="images/administration.jpg" data-attente="images/placeholders/administration.svg" loading="lazy"
+         data-fr-alt="Le comité Administration" data-en-alt="The Administration committee" alt="Le comité Administration">
+  </figure>
+
+  <div class="page">
+    <h2 class="a-reveler"><span lang="fr">Administration</span><span lang="en">Administration</span></h2>
+    <div class="colonnes">
+
+      <!-- Rôle du comité -->
+      <div class="role a-reveler">
+        <h3><span lang="fr">Notre rôle</span><span lang="en">Our role</span></h3>
+        <p class="intro" lang="fr">Nous veillons à la bonne gestion de la coop et nous mettons en œuvre les décisions prises en assemblée.</p>
+        <p class="intro" lang="en">We make sure the co-op is well managed and carry out the decisions made at general meetings.</p>
+        <ul>
+          <li><span lang="fr">Préparer le budget et suivre les dépenses</span><span lang="en">Prepare the budget and track expenses</span></li>
+          <li><span lang="fr">Organiser les assemblées générales</span><span lang="en">Organize general meetings</span></li>
+          <li><span lang="fr">Gérer les contrats, les assurances et les baux</span><span lang="en">Manage contracts, insurance and leases</span></li>
+          <li><span lang="fr">Accueillir les nouveaux membres</span><span lang="en">Welcome new members</span></li>
+        </ul>
+      </div>
+
+      <!-- Informations et avis -->
+      <div class="infos a-reveler">
+        <h3><span lang="fr">Informations</span><span lang="en">Information</span></h3>
+        <dl>
+          <dt><span lang="fr">Réunions</span><span lang="en">Meetings</span></dt>
+          <dd><span lang="fr">Le premier mardi du mois, à 19 h</span><span lang="en">First Tuesday of the month, 7 p.m.</span></dd>
+          <dt><span lang="fr">Procès-verbaux</span><span lang="en">Minutes</span></dt>
+          <dd><span lang="fr">Envoyés sur demande, par courriel</span><span lang="en">Sent by email on request</span></dd>
+        </dl>
+        <h3><span lang="fr">Derniers avis</span><span lang="en">Latest notices</span></h3>
+        <!-- Les avis viennent automatiquement de contenu/actualites.js -->
+        <div class="avis-comite" data-avis-du-comite="administration"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================================
+     3. ENTRETIEN
+     ====================================================================== -->
+<section class="comite teinte-ambre" id="entretien" data-recherche>
+
+  <!-- PHOTO — Remplacer par images/entretien.jpg -->
+  <figure class="photo">
+    <img src="images/entretien.jpg" data-attente="images/placeholders/entretien.svg" loading="lazy"
+         data-fr-alt="Le comité Entretien" data-en-alt="The Maintenance committee" alt="Le comité Entretien">
+  </figure>
+
+  <div class="page">
+    <h2 class="a-reveler"><span lang="fr">Entretien</span><span lang="en">Maintenance</span></h2>
+    <div class="colonnes">
+
+      <!-- Rôle du comité -->
+      <div class="role a-reveler">
+        <h3><span lang="fr">Notre rôle</span><span lang="en">Our role</span></h3>
+        <p class="intro" lang="fr">Nous gardons nos cinq immeubles en bon état, sécuritaires et agréables à vivre, en toute saison.</p>
+        <p class="intro" lang="en">We keep our five buildings in good condition, safe and pleasant to live in, all year round.</p>
+        <ul>
+          <li><span lang="fr">Recevoir et suivre les demandes de réparation</span><span lang="en">Receive and follow up on repair requests</span></li>
+          <li><span lang="fr">Planifier les travaux et annoncer les coupures d'eau ou d'électricité</span><span lang="en">Plan work and announce water or power outages</span></li>
+          <li><span lang="fr">Inspecter les immeubles au printemps et à l'automne</span><span lang="en">Inspect the buildings in spring and fall</span></li>
+          <li><span lang="fr">Choisir et accompagner les entrepreneurs</span><span lang="en">Choose contractors and work with them</span></li>
+        </ul>
+      </div>
+
+      <!-- Informations et avis -->
+      <div class="infos a-reveler">
+        <h3><span lang="fr">Informations</span><span lang="en">Information</span></h3>
+        <dl>
+          <dt><span lang="fr">Réparation</span><span lang="en">Repairs</span></dt>
+          <dd><span lang="fr">Écrivez au comité en précisant votre immeuble et votre logement</span><span lang="en">Write to the committee with your building and unit number</span></dd>
+          <dt><span lang="fr">Panne ou fuite</span><span lang="en">Outage or leak</span></dt>
+          <dd><span lang="fr">Appelez la ligne d'urgence, <a href="#contact">indiquée dans la section Contact</a></span><span lang="en">Call the emergency line, <a href="#contact">listed in the Contact section</a></span></dd>
+        </dl>
+        <h3><span lang="fr">Derniers avis</span><span lang="en">Latest notices</span></h3>
+        <!-- Les avis viennent automatiquement de contenu/actualites.js -->
+        <div class="avis-comite" data-avis-du-comite="entretien"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================================
+     4. PARTICIPATION
+     ====================================================================== -->
+<section class="comite teinte-vert" id="participation" data-recherche>
+
+  <!-- PHOTO — Remplacer par images/participation.jpg -->
+  <figure class="photo">
+    <img src="images/participation.jpg" data-attente="images/placeholders/participation.svg" loading="lazy"
+         data-fr-alt="Le comité Participation" data-en-alt="The Participation committee" alt="Le comité Participation">
+  </figure>
+
+  <div class="page">
+    <h2 class="a-reveler"><span lang="fr">Participation</span><span lang="en">Participation</span></h2>
+    <div class="colonnes">
+
+      <!-- Rôle du comité -->
+      <div class="role a-reveler">
+        <h3><span lang="fr">Notre rôle</span><span lang="en">Our role</span></h3>
+        <p class="intro" lang="fr">Nous aidons chaque membre à trouver sa place dans la vie de la coop, selon ses goûts, son temps et ses forces.</p>
+        <p class="intro" lang="en">We help every member find their place in co-op life, based on their interests, time and strengths.</p>
+        <ul>
+          <li><span lang="fr">Jumeler les membres et les tâches à combler</span><span lang="en">Match members with tasks that need doing</span></li>
+          <li><span lang="fr">Organiser les corvées du printemps et de l'automne</span><span lang="en">Organize the spring and fall work bees</span></li>
+          <li><span lang="fr">Faire le suivi des heures de participation</span><span lang="en">Keep track of participation hours</span></li>
+          <li><span lang="fr">Trouver des solutions quand un membre a un empêchement</span><span lang="en">Find solutions when a member is unable to take part</span></li>
+        </ul>
+      </div>
+
+      <!-- Informations et avis -->
+      <div class="infos a-reveler">
+        <h3><span lang="fr">Informations</span><span lang="en">Information</span></h3>
+        <dl>
+          <dt><span lang="fr">Vos heures</span><span lang="en">Your hours</span></dt>
+          <dd><span lang="fr">À transmettre au comité à la fin de chaque mois</span><span lang="en">Send them to the committee at the end of each month</span></dd>
+          <dt><span lang="fr">Prochaine corvée</span><span lang="en">Next work bee</span></dt>
+          <dd><span lang="fr">Au printemps, la date sera annoncée dans les actualités</span><span lang="en">In spring, the date will be announced in the news</span></dd>
+        </dl>
+        <h3><span lang="fr">Derniers avis</span><span lang="en">Latest notices</span></h3>
+        <!-- Les avis viennent automatiquement de contenu/actualites.js -->
+        <div class="avis-comite" data-avis-du-comite="participation"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================================
+     5. LOISIRS
+     ====================================================================== -->
+<section class="comite teinte-ambre" id="loisirs" data-recherche>
+
+  <!-- PHOTO — Remplacer par images/loisirs.jpg
+       Pour une photo presque carrée, écrivez class="photo photo-entiere" :
+       elle sera montrée en entier, avec des côtés flous. -->
+  <figure class="photo">
+    <img src="images/loisirs.jpg" data-attente="images/placeholders/loisirs.svg" loading="lazy"
+         data-fr-alt="Le comité Loisirs" data-en-alt="The Recreation committee" alt="Le comité Loisirs">
+  </figure>
+
+  <div class="page">
+    <h2 class="a-reveler"><span lang="fr">Loisirs</span><span lang="en">Recreation</span></h2>
+    <div class="colonnes">
+
+      <!-- Rôle du comité -->
+      <div class="role a-reveler">
+        <h3><span lang="fr">Notre rôle</span><span lang="en">Our role</span></h3>
+        <p class="intro" lang="fr">Nous créons des occasions de se rencontrer, de célébrer et de mieux se connaître entre voisins.</p>
+        <p class="intro" lang="en">We create opportunities for neighbours to meet, celebrate and get to know each other better.</p>
+        <ul>
+          <li><span lang="fr">Organiser les fêtes et les repas partagés</span><span lang="en">Organize parties and potlucks</span></li>
+          <li><span lang="fr">Mettre en valeur les cultures de nos membres</span><span lang="en">Celebrate our members' many cultures</span></li>
+          <li><span lang="fr">Animer le pavillon tout au long de l'année</span><span lang="en">Host activities at the pavilion all year round</span></li>
+          <li><span lang="fr">Donner vie aux idées d'activités des membres</span><span lang="en">Bring members' activity ideas to life</span></li>
+        </ul>
+      </div>
+
+      <!-- Informations et avis -->
+      <div class="infos a-reveler">
+        <h3><span lang="fr">Informations</span><span lang="en">Information</span></h3>
+        <dl>
+          <dt><span lang="fr">Pavillon</span><span lang="en">Pavilion</span></dt>
+          <dd><span lang="fr">Pour le réserver, écrivez au comité une semaine à l'avance</span><span lang="en">To book it, write to the committee one week ahead</span></dd>
+          <dt><span lang="fr">Une idée ?</span><span lang="en">Got an idea?</span></dt>
+          <dd><span lang="fr">Proposez-la au comité, même si elle n'est pas encore au point</span><span lang="en">Share it with the committee, even if it's still rough</span></dd>
+        </dl>
+        <h3><span lang="fr">Derniers avis</span><span lang="en">Latest notices</span></h3>
+        <!-- Les avis viennent automatiquement de contenu/actualites.js -->
+        <div class="avis-comite" data-avis-du-comite="loisirs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================================
+     6. VERT
+     ====================================================================== -->
+<section class="comite teinte-vert" id="vert" data-recherche>
+
+  <!-- PHOTO — Remplacer par images/vert.jpg -->
+  <figure class="photo">
+    <img src="images/vert.jpg" data-attente="images/placeholders/vert.svg" loading="lazy"
+         data-fr-alt="Le comité Vert" data-en-alt="The Green committee" alt="Le comité Vert">
+  </figure>
+
+  <div class="page">
+    <h2 class="a-reveler"><span lang="fr">Vert</span><span lang="en">Green</span></h2>
+    <div class="colonnes">
+
+      <!-- Rôle du comité -->
+      <div class="role a-reveler">
+        <h3><span lang="fr">Notre rôle</span><span lang="en">Our role</span></h3>
+        <p class="intro" lang="fr">Nous prenons soin de nos espaces verts et nous rendons les gestes écologiques plus simples au quotidien.</p>
+        <p class="intro" lang="en">We care for our green spaces and make everyday eco-friendly habits easier.</p>
+        <ul>
+          <li><span lang="fr">Coordonner les jardins collectifs</span><span lang="en">Coordinate the community gardens</span></li>
+          <li><span lang="fr">Veiller au bien-être des poules et gérer le poulailler</span><span lang="en">Look after the hens and run the chicken coop</span></li>
+          <li><span lang="fr">Encourager le compostage et le recyclage</span><span lang="en">Encourage composting and recycling</span></li>
+          <li><span lang="fr">Planter et entretenir les arbres et les fleurs</span><span lang="en">Plant and care for trees and flowers</span></li>
+        </ul>
+      </div>
+
+      <!-- Informations et avis -->
+      <div class="infos a-reveler">
+        <h3><span lang="fr">Informations</span><span lang="en">Information</span></h3>
+        <dl>
+          <dt><span lang="fr">Jardin collectif</span><span lang="en">Community garden</span></dt>
+          <dd><span lang="fr">Les inscriptions pour l'été ouvrent en mars</span><span lang="en">Summer sign-up opens in March</span></dd>
+          <dt><span lang="fr">Poulailler</span><span lang="en">Chicken coop</span></dt>
+          <dd><span lang="fr">Pour faire partie de l'équipe de soins, écrivez au comité</span><span lang="en">To join the care team, write to the committee</span></dd>
+        </dl>
+        <h3><span lang="fr">Derniers avis</span><span lang="en">Latest notices</span></h3>
+        <!-- Les avis viennent automatiquement de contenu/actualites.js -->
+        <div class="avis-comite" data-avis-du-comite="vert"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================================
+     7. ENFANTS
+     ====================================================================== -->
+<section class="comite teinte-bleu" id="enfants" data-recherche>
+
+  <!-- PHOTO — Remplacer par images/enfants.jpg -->
+  <figure class="photo">
+    <img src="images/enfants.jpg" data-attente="images/placeholders/enfants.svg" loading="lazy"
+         data-fr-alt="Le comité Enfants" data-en-alt="The Children's committee" alt="Le comité Enfants">
+  </figure>
+
+  <div class="page">
+    <h2 class="a-reveler"><span lang="fr">Enfants</span><span lang="en">Children</span></h2>
+    <div class="colonnes">
+
+      <!-- Rôle du comité -->
+      <div class="role a-reveler">
+        <h3><span lang="fr">Notre rôle</span><span lang="en">Our role</span></h3>
+        <p class="intro" lang="fr">Nous faisons de la coop un endroit où les enfants peuvent jouer, apprendre et grandir ensemble.</p>
+        <p class="intro" lang="en">We make the co-op a place where children can play, learn and grow up together.</p>
+        <ul>
+          <li><span lang="fr">Organiser des activités pour tous les âges</span><span lang="en">Organize activities for all ages</span></li>
+          <li><span lang="fr">Veiller à la sécurité des aires de jeu</span><span lang="en">Keep play areas safe</span></li>
+          <li><span lang="fr">Favoriser l'entraide entre les parents</span><span lang="en">Help parents support one another</span></li>
+          <li><span lang="fr">Écouter les idées des enfants</span><span lang="en">Listen to the children's ideas</span></li>
+        </ul>
+      </div>
+
+      <!-- Informations et avis -->
+      <div class="infos a-reveler">
+        <h3><span lang="fr">Informations</span><span lang="en">Information</span></h3>
+        <dl>
+          <dt><span lang="fr">Activités</span><span lang="en">Activities</span></dt>
+          <dd><span lang="fr">Un samedi par mois, en après-midi</span><span lang="en">One Saturday afternoon a month</span></dd>
+          <dt><span lang="fr">Bénévoles</span><span lang="en">Volunteers</span></dt>
+          <dd><span lang="fr">Les parents et les adolescents sont les bienvenus</span><span lang="en">Parents and teens are welcome</span></dd>
+        </dl>
+        <h3><span lang="fr">Derniers avis</span><span lang="en">Latest notices</span></h3>
+        <!-- Les avis viennent automatiquement de contenu/actualites.js -->
+        <div class="avis-comite" data-avis-du-comite="enfants"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================================
+     8. À PROPOS DE NOUS
+     ====================================================================== -->
+<section class="comite apropos teinte-bleu" id="apropos" data-recherche>
+
+  <!-- PHOTO — Remplacer par images/apropos.jpg
+       « photo-entiere » montre la photo sans la couper sur ordinateur. -->
+  <figure class="photo photo-entiere">
+    <img src="images/apropos.jpg" data-attente="images/placeholders/apropos.svg" loading="lazy"
+         data-fr-alt="Les immeubles de la Coop L'Alternative" data-en-alt="The Coop L'Alternative buildings" alt="Les immeubles de la Coop L'Alternative">
+  </figure>
+
+  <div class="page">
+    <h2 class="a-reveler"><span lang="fr">À propos de nous</span><span lang="en">About us</span></h2>
+    <div class="colonnes">
+      <div class="a-reveler">
+        <p class="intro" lang="fr">La Coop L'Alternative, c'est 30 logements répartis dans cinq immeubles de l'avenue des Jonquilles, à Gatineau.</p>
+        <p class="intro" lang="en">Coop L'Alternative is made up of 30 homes in five buildings on Avenue des Jonquilles in Gatineau.</p>
+      </div>
+      <div class="a-reveler">
+        <p lang="fr">Nous formons une communauté multiculturelle et solidaire. Familles, personnes seules, jeunes et aînés : chacun apporte son histoire, ses talents et ses idées.</p>
+        <p lang="en">We are a multicultural and caring community. Families, people living alone, young people and seniors: everyone brings their own story, talents and ideas.</p>
+        <p lang="fr">Ici, les membres prennent les décisions ensemble et chacun participe à la vie de la coop. Nos comités s'occupent de la gestion, de l'entretien, des activités, des espaces verts et des enfants.</p>
+        <p lang="en">Here, members make decisions together and everyone takes part in co-op life. Our committees look after management, maintenance, activities, green spaces and the children.</p>
+      </div>
+    </div>
+
+    <!-- Les cinq immeubles -->
+    <div class="immeubles a-reveler" role="img" data-fr-aria-label="Nos cinq immeubles : 21, 25, 29, 33 et 37" data-en-aria-label="Our five buildings: 21, 25, 29, 33 and 37">
+      <span>21</span><span>25</span><span>29</span><span>33</span><span>37</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================================
+     9. CONTACT
+     Le courriel et les numéros de téléphone sont des EXEMPLES.
+     Quand vous en changez un, modifiez-le aux DEUX endroits de la ligne :
+     après « mailto: » ou « tel: », et dans le texte affiché.
+     ====================================================================== -->
+<section class="contact" id="contact" data-recherche>
+  <div class="page">
+    <h2 class="a-reveler"><span lang="fr">Contact</span><span lang="en">Contact</span></h2>
+    <div class="colonnes">
+      <div class="a-reveler">
+        <address>
+          Coop L'Alternative<br>
+          21-37, avenue des Jonquilles<br>
+          Gatineau (Québec) J9A 2H5<br>
+          Canada
+        </address>
+        <a class="bouton" target="_blank" rel="noopener"
+           href="https://www.bing.com/maps/default.aspx?where1=21-37%20avenue%20des%20Jonquilles,%20Gatineau,%20QC,%20Canada,%20J9A2H5">
+          <span lang="fr">Voir sur la carte</span><span lang="en">View on the map</span>
+        </a>
+      </div>
+      <div class="infos a-reveler">
+        <dl>
+          <dt><span lang="fr">Courriel</span><span lang="en">Email</span></dt>
+          <!-- EXEMPLE à remplacer -->
+          <dd><a href="mailto:bonjour@coop.example">bonjour@coop.example</a></dd>
+
+          <dt><span lang="fr">Téléphone</span><span lang="en">Phone</span></dt>
+          <!-- EXEMPLE à remplacer -->
+          <dd><a href="tel:+18195550123">819 555-0123</a></dd>
+
+          <dt><span lang="fr">Urgence : panne, fuite ou dégât d'eau</span><span lang="en">Emergency: outage, leak or water damage</span></dt>
+          <!-- EXEMPLE à remplacer -->
+          <dd><a href="tel:+18195550142">819 555-0142</a></dd>
+
+          <dt><span lang="fr">Feu ou danger immédiat</span><span lang="en">Fire or immediate danger</span></dt>
+          <dd><a href="tel:911">911</a></dd>
+        </dl>
+        <!-- Supprimez les deux lignes suivantes quand les vraies coordonnées seront en place -->
+        <p class="note" lang="fr">Le courriel et les numéros 555 sont des exemples. Ils seront remplacés par les vraies coordonnées.</p>
+        <p class="note" lang="en">The email address and 555 numbers are examples. They will be replaced with the real contact details.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ======================================================================
+     PIED DE PAGE
+     ====================================================================== -->
+<footer class="pied">
+  <div class="page">
+    <div>
+      <strong>Coop L'Alternative</strong>
+      <a target="_blank" rel="noopener"
+         href="https://www.bing.com/maps/default.aspx?where1=21-37%20avenue%20des%20Jonquilles,%20Gatineau,%20QC,%20Canada,%20J9A2H5">21-37, avenue des Jonquilles, Gatineau (Québec) J9A 2H5</a>
+    </div>
+    <p class="reserve">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+      <span lang="fr">Ce site est réservé aux membres de la coopérative. Merci de ne pas partager son contenu à l'extérieur.</span>
+      <span lang="en">This site is for co-op members only. Please do not share its content outside the co-op.</span>
+    </p>
+  </div>
+</footer>
+
+
+<!-- ======================================================================
+     FENÊTRE DE RECHERCHE
+     ====================================================================== -->
+<dialog class="recherche" id="recherche" data-fr-aria-label="Recherche" data-en-aria-label="Search">
+  <div class="recherche-barre">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    <input id="champ-recherche" type="search" autocomplete="off" autofocus
+           data-fr-placeholder="Que cherchez-vous ?" data-en-placeholder="What are you looking for?"
+           data-fr-aria-label="Mots à chercher" data-en-aria-label="Words to search for">
+    <button class="bouton-icone" id="fermer-recherche" type="button" data-fr-aria-label="Fermer la recherche" data-en-aria-label="Close search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+  <!-- Suggestions de recherche : un mot par bouton -->
+  <div class="suggestions" lang="fr">
+    <button type="button">panne</button><button type="button">jardin</button><button type="button">assemblée</button><button type="button">pavillon</button>
+  </div>
+  <div class="suggestions" lang="en">
+    <button type="button">outage</button><button type="button">garden</button><button type="button">meeting</button><button type="button">pavilion</button>
+  </div>
+  <p class="recherche-bilan" id="bilan-recherche" role="status"></p>
+  <ul class="resultats" id="resultats-recherche"></ul>
+</dialog>
+
+
+<!-- ======================================================================
+     CHAT (démonstration) — les messages d'exemple sont dans js/chat.js
+     ====================================================================== -->
+<section class="chat" id="chat" hidden data-fr-aria-label="Chat entre membres" data-en-aria-label="Members' chat">
+  <div class="chat-tete">
+    <div>
+      <strong><span lang="fr">Entre membres</span><span lang="en">Members' chat</span></strong>
+      <small><span lang="fr">Démo : les noms et les messages sont fictifs</span><span lang="en">Demo: names and messages are made up</span></small>
+    </div>
+    <button class="bouton-icone" id="fermer-chat" type="button" data-fr-aria-label="Fermer le chat" data-en-aria-label="Close chat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+  <div class="chat-messages" id="chat-messages" role="log" tabindex="0" data-fr-aria-label="Messages" data-en-aria-label="Messages"></div>
+  <form class="chat-saisie" id="chat-formulaire">
+    <input id="chat-champ" type="text" autocomplete="off" maxlength="500"
+           data-fr-placeholder="Écrire un message" data-en-placeholder="Write a message"
+           data-fr-aria-label="Votre message" data-en-aria-label="Your message">
+    <button type="submit" data-fr-aria-label="Envoyer" data-en-aria-label="Send">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3.5-6.5Z"/><path d="M11.5 13.5 20 4"/></svg>
+    </button>
+  </form>
+  <p class="chat-note">
+    <span lang="fr">Vos messages ne sont ni envoyés ni enregistrés.</span>
+    <span lang="en">Your messages are not sent or saved.</span>
+  </p>
+</section>
+
+<button class="bouton-chat" id="ouvrir-chat" type="button" aria-expanded="false" aria-controls="chat" data-fr-aria-label="Ouvrir le chat" data-en-aria-label="Open chat">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4Z"/><path d="M8 9h8M8 12.3h5"/></svg>
+</button>
+
+
+<!-- Scripts : ne pas changer l'ordre -->
+<script src="contenu/actualites.js"></script>
+<script src="contenu/avis-important.js"></script>
+<script src="js/site.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>
